@@ -38,13 +38,6 @@ from a2a.types import Task as A2ATask
 from a2a.types import TaskArtifactUpdateEvent
 from a2a.types import TaskStatus as A2ATaskStatus
 from a2a.types import TaskStatusUpdateEvent
-
-try:
-  from a2a.utils.constants import PROTOCOL_VERSION_CURRENT
-  from a2a.utils.constants import VERSION_HEADER
-except ImportError:
-  PROTOCOL_VERSION_CURRENT = "1.0"
-  VERSION_HEADER = "A2A-Version"
 from fastapi.openapi.models import APIKey as APIKeyScheme
 from fastapi.openapi.models import APIKeyIn
 from google.adk.a2a import _compat
@@ -682,10 +675,7 @@ class TestRemoteA2aAgentResolution:
           agent._a2a_client_factory._config.httpx_client == agent._httpx_client
       )
       if _compat.IS_A2A_V1:
-        assert (
-            agent._httpx_client.headers[VERSION_HEADER]
-            == PROTOCOL_VERSION_CURRENT
-        )
+        assert agent._httpx_client.headers["A2A-Version"] == "1.0"
       assert factory._config.httpx_client is None
     finally:
       await agent.cleanup()

@@ -899,15 +899,18 @@ def make_client_config(*, httpx_client: Any, **kwargs: Any) -> Any:
 def a2a_version_headers() -> dict[str, str]:
   """Returns the A2A version headers for HTTP clients ADK creates.
 
-  1.x:   ``{"A2A-Version": PROTOCOL_VERSION_CURRENT}``; servers treat requests
-         without it as 0.3.
+  1.x:   ``{"A2A-Version": "1.0"}``; servers treat requests without it as 0.3.
+         This is the version ADK implements, not the newest one the installed
+         a2a-sdk knows: a server answers a 1.1 caller with streams that stay
+         open at input-required and with ``message_update`` events, and ADK
+         handles neither.
   0.3.x: ``{}``.
   """
   if IS_A2A_V1:
-    from a2a.utils.constants import PROTOCOL_VERSION_CURRENT
+    from a2a.utils.constants import PROTOCOL_VERSION_1_0
     from a2a.utils.constants import VERSION_HEADER
 
-    return {VERSION_HEADER: PROTOCOL_VERSION_CURRENT}
+    return {VERSION_HEADER: PROTOCOL_VERSION_1_0}
   return {}
 
 
